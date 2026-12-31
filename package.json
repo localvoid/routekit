@@ -27,7 +27,6 @@
     "build": "tsc -b",
     "fmt": "bun fmt",
     "lint": "bun lint",
-    "check": "bun check",
     "test": "bun test tests/",
     "clean": "rm -rf tsconfig.tsbuildinfo ./dist ./node_modules"
   },
