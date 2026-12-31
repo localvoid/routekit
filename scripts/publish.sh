@@ -12,12 +12,12 @@ fi
 
 ARCHIVE="${PWD}/archive.tgz"
 
-# Stage in a temp directory so docs/AGENTS.md ships as the
+# Stage in a temp directory so AGENTS.consumer.md ships as the
 # package-root AGENTS.md.
 STAGING="$(mktemp -d)"
 cp -r dist src "$STAGING/"
 cp package.json README.md LICENSE-MIT LICENSE-APACHE "$STAGING/"
-cp docs/AGENTS.md "$STAGING/AGENTS.md"
+cp AGENTS.consumer.md "$STAGING/AGENTS.md"
 mkdir -p "$STAGING/docs"
 cp docs/best-practices.md "$STAGING/docs/"
 
