@@ -13,6 +13,6 @@ tests/       # Test suite
 
 ## Commands
 
-- `bun run check` - Type-aware lint (oxlint + oxlint-tsgolint, typeCheck: true)
-- `bun run format` - Format with oxfmt
+- `bun run lint` - Type-aware lint with type checking
+- `bun run build` - Build with `tsc -b`
 - `bun run test` - Run tests

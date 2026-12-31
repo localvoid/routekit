@@ -1,0 +1,45 @@
+[lint]
+typeAware = true
+typeCheck = true
+ignorePatterns = ["dist/**"]
+
+[lint.categories]
+correctness = "error"
+
+[lint.rules]
+eqeqeq = ["error", "always", { null = "ignore" }]
+"no-empty" = ["warn", { allowEmptyCatch = true }]
+"typescript/consistent-type-imports" = [
+  "warn",
+  { prefer = "type-imports", fixStyle = "separate-type-imports" },
+]
+"typescript/prefer-regexp-exec" = "error"
+"typescript/no-this-alias" = "off"
+
+[fmt]
+printWidth = 100
+tabWidth = 2
+semi = true
+singleQuote = true
+trailingComma = "all"
+endOfLine = "lf"
+proseWrap = "never"
+quoteProps = "consistent"
+sortPackageJson = true
+ignorePatterns = ["bun.lock", "*.tsbuildinfo", "dist/**", "README.md"]
+
+[fmt.sortImports]
+newlinesBetween = false
+groups = [
+  "type-import",
+  "value-builtin",
+  "value-external",
+  "type-internal",
+  "value-internal",
+  { newlinesBetween = true },
+  ["subpath"],
+  ["type-parent", "type-sibling", "type-index"],
+  ["value-parent", "value-sibling", "value-index"],
+  ["style", "side_effect_style"],
+  "unknown",
+]

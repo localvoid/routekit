@@ -5,6 +5,8 @@ on:
       - src/**
       - tests/**
       - bun.lock
+      - bunfig.toml
+      - package.json
     branches:
       - main
   pull_request:
@@ -12,6 +14,8 @@ on:
       - src/**
       - tests/**
       - bun.lock
+      - bunfig.toml
+      - package.json
     branches:
       - main
 
@@ -42,5 +46,7 @@ jobs:
           path: ${{ env.ACTION_CACHE_PATH }}
           key: ${{ runner.os }}
       - run: bun install
+      - run: bun run fmt --check
+      - run: bun run lint
       - run: bun run build
       - run: bun run test

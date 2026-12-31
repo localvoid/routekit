@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+bun fmt --staged
+bun lint

@@ -33,37 +33,37 @@ describe('emitRoutes', () => {
   });
 
   test('throws on empty path', async () => {
-    expect(emitRoutes({ routes: [r('', 'invalid')] })).rejects.toThrow(
+    await expect(emitRoutes({ routes: [r('', 'invalid')] })).rejects.toThrow(
       'Invalid path, path is empty',
     );
   });
 
   test('throws on path not starting with /', async () => {
-    expect(emitRoutes({ routes: [r('about', 'invalid')] })).rejects.toThrow(
+    await expect(emitRoutes({ routes: [r('about', 'invalid')] })).rejects.toThrow(
       "Invalid path, path should start with a '/' character",
     );
   });
 
   test('throws on empty variable name', async () => {
-    expect(emitRoutes({ routes: [r('/users/:', 'invalid')] })).rejects.toThrow(
+    await expect(emitRoutes({ routes: [r('/users/:', 'invalid')] })).rejects.toThrow(
       'Invalid variable, variable should have a name',
     );
   });
 
   test('throws on empty catch-all name', async () => {
-    expect(emitRoutes({ routes: [r('/files/*', 'invalid')] })).rejects.toThrow(
+    await expect(emitRoutes({ routes: [r('/files/*', 'invalid')] })).rejects.toThrow(
       'Invalid catch-all, catch-all should have a name',
     );
   });
 
   test('throws on catch-all not at end', async () => {
-    expect(emitRoutes({ routes: [r('/files/*path/extra', 'invalid')] })).rejects.toThrow(
+    await expect(emitRoutes({ routes: [r('/files/*path/extra', 'invalid')] })).rejects.toThrow(
       'Invalid catch-all, catch-all must be the last segment',
     );
   });
 
   test('throws on missing leading slash', async () => {
-    expect(emitRoutes({ routes: [r('users', 'invalid')] })).rejects.toThrow(
+    await expect(emitRoutes({ routes: [r('users', 'invalid')] })).rejects.toThrow(
       "Invalid path, path should start with a '/' character",
     );
   });
