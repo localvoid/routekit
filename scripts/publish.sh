@@ -11,16 +11,6 @@ if [[ "$PUBLISHED_VER" == "$CURRENT_VER" ]]; then
 fi
 
 ARCHIVE="${PWD}/archive.tgz"
-
-# Stage in a temp directory so AGENTS.consumer.md ships as the
-# package-root AGENTS.md.
-STAGING="$(mktemp -d)"
-cp -r dist src "$STAGING/"
-cp package.json README.md LICENSE-MIT LICENSE-APACHE "$STAGING/"
-cp AGENTS.consumer.md "$STAGING/AGENTS.md"
-mkdir -p "$STAGING/docs"
-cp docs/best-practices.md "$STAGING/docs/"
-
-(cd "$STAGING" && bun pm pack --filename "$ARCHIVE")
+bun pm pack --filename "$ARCHIVE"
 npm --no-workspaces publish "$ARCHIVE" --access public "$@"
-rm -rf "$STAGING" "$ARCHIVE"
+rm -rf "$ARCHIVE"

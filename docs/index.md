@@ -40,5 +40,5 @@ match?.vars; // captured values, in order, unnamed
 
 ## Reference
 
-- Handler dispatch: `docs/best-practices.md`.
+- Handler dispatch: `best-practices.md`.
 - Types: `dist/index.d.ts`, `dist/emit.d.ts`.
